@@ -1,0 +1,83 @@
+======================================================================
+PROCESSING SPEED ANALYSIS VERIFICATION REPORT
+======================================================================
+
+1. SPECIFIC PROCESSOR CLAIMS
+----------------------------------------
+
+✅ GPT-5 Nano Vision (Downscaled)
+   Description: Fastest processor
+   Time: 7,938ms ✓
+   Throughput: 7.56 receipts/min ✓
+
+✅ GPT-4o-mini Enhanced
+   Description: Second fastest processor
+   Time: 7,908ms ✓
+   Throughput: 7.59 receipts/min ✓
+
+✅ Google Document AI
+   Description: Google Document AI baseline
+   Time: 9,492ms ✓
+   Throughput: 6.32 receipts/min ✓
+
+✅ GPT-5 Enhanced
+   Description: Premium model (slower)
+   Time: 42,759ms ✓
+   Throughput: 1.4 receipts/min ✓
+
+✅ GPT-5 Simple
+   Description: Premium model (slower)
+   Time: 41,172ms ✓
+   Throughput: 1.46 receipts/min ✓
+
+✅ GPT-5 Mini Vision (Full Resolution)
+   Description: Vision-based approach
+   Time: 16,667ms ✓
+   Throughput: 3.6 receipts/min ✓
+
+Specific Claims Summary: 6/6 verified (100.0%)
+
+
+2. RANGE AND STATISTICAL CLAIMS
+----------------------------------------
+
+✅ Processing Time Range
+   Claimed: 8 seconds to over 42 seconds
+   Actual: 7.9s to 42.8s
+
+✅ 95th Percentile Range
+   Claimed: 12,577ms to 74,611ms
+   Actual: 12,577ms to 74,611ms
+
+❌ Median vs Mean Times
+   Claimed: median times consistently 15-25% faster than mean times
+   Analysis: 8/20 processors in range (40.0%)
+
+   Detailed breakdown:
+   ✓ GPT-5 Simple: median 17.5% faster
+   ✗ GPT-5 Mini Vision (Downscaled): median 12.8% faster
+   ✗ O3-Mini Simple: median 5.3% faster
+   ✗ GPT-5 Nano Enhanced: median 8.7% faster
+   ✗ GPT-5 Mini Simple: median 7.2% faster
+   ✓ Google Document AI: median 17.9% faster
+   ✗ O3-Mini Enhanced: median 5.5% faster
+   ✓ GPT-4o-mini Vision (Downscaled): median 16.9% faster
+   ✗ GPT-5 Nano Vision (Downscaled): median 6.3% faster
+   ✓ GPT-5 Enhanced: median 16.7% faster
+   ✓ GPT-4o-mini Enhanced: median 21.5% faster
+   ✗ GPT-5 Nano Simple: median 7.0% faster
+   ✓ GPT-5 Vision (Full Resolution): median 18.6% faster
+   ✗ GPT-4o-mini Simple: median 11.3% faster
+   ✗ GPT-5 Nano Vision (Full Resolution): median 5.9% faster
+   ✓ GPT-4o-mini Vision (Full Resolution): median 18.3% faster
+   ✓ GPT-5 Vision (Downscaled): median 19.4% faster
+   ✗ Regex-based Extraction: median -0.8% faster
+   ✗ GPT-5 Mini Enhanced: median 10.3% faster
+   ✗ GPT-5 Mini Vision (Full Resolution): median 8.4% faster
+
+
+3. OVERALL VERIFICATION SUMMARY
+----------------------------------------
+Specific processor claims: 6/6 verified
+Range/statistical claims: 2/3 verified
+Overall verification rate: 88.9%

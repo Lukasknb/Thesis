@@ -1,0 +1,42 @@
+{
+  "GPT-5 Mini Vision (Downscaled)": {
+    "promotional_receipts_count": 0,
+    "standard_receipts_count": 0,
+    "promotional_pricing_accuracy": 0,
+    "standard_pricing_accuracy": 0,
+    "promotional_samples": 0,
+    "standard_samples": 0
+  },
+  "Google Document AI": {
+    "promotional_receipts_count": 0,
+    "standard_receipts_count": 98,
+    "promotional_pricing_accuracy": 0,
+    "standard_pricing_accuracy": 98.9795918367347,
+    "promotional_samples": 0,
+    "standard_samples": 98
+  },
+  "GPT-5 Enhanced": {
+    "promotional_receipts_count": 0,
+    "standard_receipts_count": 50,
+    "promotional_pricing_accuracy": 0,
+    "standard_pricing_accuracy": 98.0,
+    "promotional_samples": 0,
+    "standard_samples": 50
+  },
+  "GPT-4o-mini Enhanced": {
+    "promotional_receipts_count": 0,
+    "standard_receipts_count": 98,
+    "promotional_pricing_accuracy": 0,
+    "standard_pricing_accuracy": 93.87755102040816,
+    "promotional_samples": 0,
+    "standard_samples": 98
+  },
+  "GPT-5 Mini Enhanced": {
+    "promotional_receipts_count": 0,
+    "standard_receipts_count": 98,
+    "promotional_pricing_accuracy": 0,
+    "standard_pricing_accuracy": 96.93877551020408,
+    "promotional_samples": 0,
+    "standard_samples": 98
+  }
+}

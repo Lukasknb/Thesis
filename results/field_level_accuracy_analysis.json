@@ -1,0 +1,236 @@
+{
+  "field_accuracies": {
+    "store_street": {
+      "GPT-5 Mini Vision (Downscaled)": [
+        96.93877551020408
+      ],
+      "Google Document AI": [
+        100.0
+      ],
+      "GPT-5 Enhanced": [
+        96.0
+      ],
+      "GPT-4o-mini Enhanced": [
+        94.89795918367348
+      ],
+      "GPT-5 Mini Enhanced": [
+        94.89795918367348
+      ]
+    },
+    "store_city": {
+      "GPT-5 Mini Vision (Downscaled)": [
+        95.91836734693877
+      ],
+      "Google Document AI": [
+        100.0
+      ],
+      "GPT-5 Enhanced": [
+        98.0
+      ],
+      "GPT-4o-mini Enhanced": [
+        94.89795918367348
+      ],
+      "GPT-5 Mini Enhanced": [
+        94.89795918367348
+      ]
+    },
+    "store_zip_code": {
+      "GPT-5 Mini Vision (Downscaled)": [
+        100.0
+      ],
+      "Google Document AI": [
+        100.0
+      ],
+      "GPT-5 Enhanced": [
+        98.0
+      ],
+      "GPT-4o-mini Enhanced": [
+        98.9795918367347
+      ],
+      "GPT-5 Mini Enhanced": [
+        98.9795918367347
+      ]
+    },
+    "receipt_total": {
+      "GPT-5 Mini Vision (Downscaled)": [
+        98.9795918367347
+      ],
+      "Google Document AI": [
+        98.9795918367347
+      ],
+      "GPT-5 Enhanced": [
+        98.0
+      ],
+      "GPT-4o-mini Enhanced": [
+        93.87755102040816
+      ],
+      "GPT-5 Mini Enhanced": [
+        96.93877551020408
+      ]
+    },
+    "currency": {
+      "GPT-5 Mini Vision (Downscaled)": [
+        100.0
+      ],
+      "Google Document AI": [
+        100.0
+      ],
+      "GPT-5 Enhanced": [
+        100.0
+      ],
+      "GPT-4o-mini Enhanced": [
+        100.0
+      ],
+      "GPT-5 Mini Enhanced": [
+        100.0
+      ]
+    }
+  },
+  "summary_statistics": {
+    "store_street": {
+      "GPT-5 Mini Vision (Downscaled)": {
+        "accuracy": 96.93877551020408,
+        "sample_size": 1
+      },
+      "Google Document AI": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "GPT-5 Enhanced": {
+        "accuracy": 96.0,
+        "sample_size": 1
+      },
+      "GPT-4o-mini Enhanced": {
+        "accuracy": 94.89795918367348,
+        "sample_size": 1
+      },
+      "GPT-5 Mini Enhanced": {
+        "accuracy": 94.89795918367348,
+        "sample_size": 1
+      },
+      "overall_stats": {
+        "min_accuracy": 94.89795918367348,
+        "max_accuracy": 100.0,
+        "mean_accuracy": 96.54693877551021,
+        "std_accuracy": 1.8875686615048024,
+        "total_samples": 5
+      }
+    },
+    "store_city": {
+      "GPT-5 Mini Vision (Downscaled)": {
+        "accuracy": 95.91836734693877,
+        "sample_size": 1
+      },
+      "Google Document AI": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "GPT-5 Enhanced": {
+        "accuracy": 98.0,
+        "sample_size": 1
+      },
+      "GPT-4o-mini Enhanced": {
+        "accuracy": 94.89795918367348,
+        "sample_size": 1
+      },
+      "GPT-5 Mini Enhanced": {
+        "accuracy": 94.89795918367348,
+        "sample_size": 1
+      },
+      "overall_stats": {
+        "min_accuracy": 94.89795918367348,
+        "max_accuracy": 100.0,
+        "mean_accuracy": 96.74285714285716,
+        "std_accuracy": 1.9837574518209462,
+        "total_samples": 5
+      }
+    },
+    "store_zip_code": {
+      "GPT-5 Mini Vision (Downscaled)": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "Google Document AI": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "GPT-5 Enhanced": {
+        "accuracy": 98.0,
+        "sample_size": 1
+      },
+      "GPT-4o-mini Enhanced": {
+        "accuracy": 98.9795918367347,
+        "sample_size": 1
+      },
+      "GPT-5 Mini Enhanced": {
+        "accuracy": 98.9795918367347,
+        "sample_size": 1
+      },
+      "overall_stats": {
+        "min_accuracy": 98.0,
+        "max_accuracy": 100.0,
+        "mean_accuracy": 99.19183673469388,
+        "std_accuracy": 0.7505766213206586,
+        "total_samples": 5
+      }
+    },
+    "receipt_total": {
+      "GPT-5 Mini Vision (Downscaled)": {
+        "accuracy": 98.9795918367347,
+        "sample_size": 1
+      },
+      "Google Document AI": {
+        "accuracy": 98.9795918367347,
+        "sample_size": 1
+      },
+      "GPT-5 Enhanced": {
+        "accuracy": 98.0,
+        "sample_size": 1
+      },
+      "GPT-4o-mini Enhanced": {
+        "accuracy": 93.87755102040816,
+        "sample_size": 1
+      },
+      "GPT-5 Mini Enhanced": {
+        "accuracy": 96.93877551020408,
+        "sample_size": 1
+      },
+      "overall_stats": {
+        "min_accuracy": 93.87755102040816,
+        "max_accuracy": 98.9795918367347,
+        "mean_accuracy": 97.35510204081633,
+        "std_accuracy": 1.8952844879583954,
+        "total_samples": 5
+      }
+    },
+    "currency": {
+      "GPT-5 Mini Vision (Downscaled)": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "Google Document AI": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "GPT-5 Enhanced": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "GPT-4o-mini Enhanced": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "GPT-5 Mini Enhanced": {
+        "accuracy": 100.0,
+        "sample_size": 1
+      },
+      "overall_stats": {
+        "min_accuracy": 100.0,
+        "max_accuracy": 100.0,
+        "mean_accuracy": 100.0,
+        "std_accuracy": 0.0,
+        "total_samples": 5
+      }
+    }
+  }
+}

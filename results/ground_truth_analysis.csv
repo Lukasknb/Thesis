@@ -1,0 +1,9 @@
+Metric,Value,Percentage,Category
+Total Line Items,2370,100.0,Dataset Size
+Standard Line Items,2132,89.957805907173,Item Complexity
+Composite Line Items (embedded quantity),238,10.042194092827005,Item Complexity
+Total Receipts,300,100.0,Dataset Size
+Standard Receipts,217,72.33333333333334,Receipt Type
+Promotional Receipts,83,27.666666666666668,Receipt Type
+Average Items per Receipt,7.9,,Complexity
+Receipt Item Range,1-53,,Complexity

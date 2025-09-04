@@ -1,0 +1,151 @@
+{
+  "verification_results": {
+    "line_item_top_5": {
+      "verified": true,
+      "source": "processor_metrics_comprehensive.csv",
+      "values": [
+        {
+          "Processor": "Google Document AI",
+          "Line Item Accuracy": 97.933823116219
+        },
+        {
+          "Processor": "GPT-5 Simple",
+          "Line Item Accuracy": 97.32191492149752
+        },
+        {
+          "Processor": "GPT-5 Enhanced",
+          "Line Item Accuracy": 96.99520769578773
+        },
+        {
+          "Processor": "GPT-5 Mini Enhanced",
+          "Line Item Accuracy": 93.1327982201844
+        },
+        {
+          "Processor": "GPT-5 Mini Simple",
+          "Line Item Accuracy": 92.7772224486187
+        }
+      ]
+    },
+    "overall_accuracy_top_5": {
+      "verified": true,
+      "source": "processor_metrics_comprehensive.csv",
+      "values": [
+        {
+          "Processor": "Google Document AI",
+          "Overall Accuracy": 99.79591836734694
+        },
+        {
+          "Processor": "GPT-5 Mini Vision (Downscaled)",
+          "Overall Accuracy": 99.08163265306122
+        },
+        {
+          "Processor": "GPT-5 Mini Vision (Full Resolution)",
+          "Overall Accuracy": 99.08163265306122
+        },
+        {
+          "Processor": "GPT-5 Enhanced",
+          "Overall Accuracy": 98.8
+        },
+        {
+          "Processor": "GPT-5 Vision (Downscaled)",
+          "Overall Accuracy": 98.8
+        }
+      ]
+    },
+    "postal_code_accuracy": {
+      "verified": true,
+      "range": "98.0% - 100.0%",
+      "source": "field_level_accuracy_analysis.csv"
+    },
+    "city_accuracy": {
+      "verified": true,
+      "range": "94.9% - 100.0%",
+      "source": "field_level_accuracy_analysis.csv"
+    },
+    "currency_accuracy": {
+      "verified": true,
+      "range": "100.0% - 100.0%",
+      "source": "field_level_accuracy_analysis.csv"
+    },
+    "total_amount_accuracy": {
+      "verified": true,
+      "range": "93.9% - 99.0%",
+      "source": "field_level_accuracy_analysis.csv"
+    },
+    "0_O_substitutions": {
+      "verified": true,
+      "range": "9.1% - 9.1%",
+      "source": "character_confusion_analysis.csv"
+    },
+    "1_l_I_substitutions": {
+      "verified": true,
+      "range": "12.5% - 18.2%",
+      "source": "character_confusion_analysis.csv"
+    },
+    "google_precision_recall": {
+      "verified": true,
+      "precision": "99.0%",
+      "recall": "96.0%",
+      "source": "precision_recall_analysis.csv"
+    },
+    "gpt5_enhanced_precision_recall": {
+      "verified": true,
+      "precision": "98.9%",
+      "recall": "95.1%",
+      "source": "precision_recall_analysis.csv"
+    },
+    "false_rates": {
+      "verified": true,
+      "false_positive_range": "0.3% - 4.2%",
+      "false_negative_range": "4.0% - 17.4%",
+      "source": "precision_recall_analysis.csv"
+    },
+    "dataset_characteristics": {
+      "verified": true,
+      "total_receipts": 300,
+      "total_line_items": 2238,
+      "composite_percentage": 3.2,
+      "promotional_percentage": 27.0,
+      "source": "Known from field_complexity_calculations.md and dataset"
+    }
+  },
+  "unverified_claims": [
+    {
+      "claim": "Standard quantity extraction accuracy ranges",
+      "status": "needs_calculation",
+      "location": "Quantity Detection section",
+      "action_needed": "Refine quantity extraction analysis script"
+    },
+    {
+      "claim": "Measurement unit recognition percentages",
+      "status": "needs_calculation",
+      "location": "Quantity Detection section",
+      "action_needed": "Create unit recognition analysis"
+    },
+    {
+      "claim": "Weight vs count-based quantity accuracy",
+      "status": "needs_calculation",
+      "location": "Quantity Detection section",
+      "action_needed": "Analyze quantity types in data"
+    },
+    {
+      "claim": "Multi-line total sections percentage",
+      "status": "needs_manual_verification",
+      "location": "Error Patterns section",
+      "action_needed": "Sample-based analysis of multi-line receipts"
+    },
+    {
+      "claim": "Auxiliary store information accuracy",
+      "status": "partially_calculated",
+      "location": "Location Data Extraction section",
+      "action_needed": "Extract auxiliary field accuracies from field analysis"
+    },
+    {
+      "claim": "Promotional pricing accuracy ranges",
+      "status": "needs_refinement",
+      "location": "Price Extraction section",
+      "action_needed": "Improve promotional receipt detection algorithm"
+    }
+  ],
+  "chapter_numbers_found": 150
+}

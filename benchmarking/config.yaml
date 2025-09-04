@@ -1,0 +1,1515 @@
+# OCR Benchmarking Framework Configuration
+# This file allows configuration of different OCR processors for easy testing and comparison
+
+# Default settings that apply to all processors
+defaults:
+  # General settings
+  output_directory: "../results"
+  test_images_directory: "../test_images"
+  data_directory: "../data" # Root directory for dataset management
+  webapp_data_directory: "../ground-truth-webapp/results" # Direct path to webapp results
+  max_test_images: null
+
+  # Rate limiting and performance
+  rate_limit_safety_factor: 0.8 # Use 80% of rate limit for safety
+  retry_attempts: 3
+  timeout_seconds: 30
+
+  # Cost tracking
+  track_costs: true
+  export_results: true
+
+  # Webapp ground truth integration
+  webapp_integration:
+    enabled: true # Enable auto-detection of webapp results folders
+    auto_detect: true # Automatically scan for webapp results in data directory
+    prefer_webapp_ground_truth: true # Use webapp data over traditional files when both exist
+    validate_quality: true # Validate webapp ground truth quality before use
+
+# Processor configurations
+processors:
+  # Google Document AI configuration
+  google_document_ai:
+    enabled: true
+    name: "Google Document AI"
+    class_name: "GoogleDocumentAIApproach"
+    module: "processors.doc_ai"
+
+    # Google Cloud configuration
+    config:
+      project_id: "${GOOGLE_CLOUD_PROJECT_ID}" # Environment variable
+      processor_id: "${DOCUMENT_AI_PROCESSOR_ID}" # Environment variable
+      location: "${GOOGLE_CLOUD_LOCATION:eu}" # Default to 'eu' if not set
+      credentials_path: "${GOOGLE_APPLICATION_CREDENTIALS}" # Optional
+      results_file: "../results/google_document_ai_results.json"
+
+    # Pricing configuration (per page in USD)
+    cost_model:
+      type: "per_page"
+      base_cost: 0.03 # $0.03 per page for custom extractor
+      volume_tiers:
+        1000000: 0.02 # $0.02 per page after 1M pages
+
+    # Rate limiting (Google Cloud Document AI limits)
+    rate_limits:
+      requests_per_minute: 1800
+      requests_per_user_per_minute: 1800
+
+  # PaddleOCR configuration (example for future implementation)
+  paddleocr:
+    enabled: false
+    name: "PaddleOCR"
+    class_name: "PaddleOCRApproach"
+    module: "processors.paddle_ocr"
+
+    config:
+      model_dir: "./models/paddleocr"
+      use_gpu: false
+      lang: "en"
+      det_model_dir: null
+      rec_model_dir: null
+      cls_model_dir: null
+      results_file: "../results/paddleocr_results.json"
+
+    cost_model:
+      type: "self_hosted"
+      setup_cost: 500 # One-time setup cost
+      monthly_operational_cost: 50 # Monthly server costs
+      developer_hours: 40
+      hourly_rate: 75
+
+    # Self-hosted solutions don't have API rate limits
+    rate_limits: null
+
+  # Tesseract configuration (example for future implementation)
+  tesseract:
+    enabled: false
+    name: "Tesseract OCR"
+    class_name: "TesseractApproach"
+    module: "processors.tesseract"
+
+    config:
+      tesseract_cmd: "tesseract" # Path to tesseract executable
+      language: "eng+deu" # OCR languages
+      psm: 6 # Page segmentation mode
+      oem: 3 # OCR Engine mode
+      config_params: "--dpi 300"
+      results_file: "../results/tesseract_results.json"
+
+    cost_model:
+      type: "self_hosted"
+      setup_cost: 100
+      monthly_operational_cost: 20
+      developer_hours: 20
+      hourly_rate: 75
+
+    rate_limits: null
+
+  # Donut model configuration - DISABLED (OCR-free approach failed)
+  donut:
+    enabled: false # DISABLED: Model produces garbage output on CPU, 3min runtime, not viable for thesis
+    name: "Donut (OCR-free)"
+    class_name: "DonutApproach"
+    module: "processors.donut_processor"
+
+    config:
+      model_name: "naver-clova-ix/donut-base"
+      device: "${TORCH_DEVICE:cpu}" # cpu, cuda, mps
+      max_length: 768
+      image_size: [1280, 960]
+      results_file: "../results/donut_results.json"
+
+    cost_model:
+      type: "self_hosted"
+      setup_cost: 1000 # GPU setup costs
+      monthly_operational_cost: 200 # GPU server costs
+      developer_hours: 80 # More complex setup
+      hourly_rate: 75
+
+    rate_limits: null
+
+  # GPT-4o-mini Simple Processor (based on 17_12_24.py implementation) - SELECTED MODEL (Current baseline $0.15)
+  gpt4o_mini_simple:
+    enabled: true
+    name: "GPT-4o-mini Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}" # Environment variable
+      model: "gpt-4o-mini" # Model to use
+      ocr_lang: "german" # PaddleOCR language
+      use_textline_orientation: true # Use text line orientation in PaddleOCR
+      # No image downscaling needed - only sends text to OpenAI
+      results_file: "../results/gpt4o_mini_simple_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      # Pricing for gpt-4o-mini (per 1M tokens) - text only
+      input_cost_per_1m_tokens: 0.15 # $0.15 per 1M input tokens
+      output_cost_per_1m_tokens: 0.60 # $0.60 per 1M output tokens
+
+    rate_limits:
+      requests_per_minute: 500 # OpenAI rate limits for gpt-4o-mini
+      tokens_per_minute: 200000
+
+  # GPT-5 Simple Processor - SELECTED MODEL (Latest flagship $1.25)
+  gpt5_simple:
+    enabled: false
+    name: "GPT-5 Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt5_simple_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.25
+      cached_input_cost_per_1m_tokens: 0.125
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Mini Simple Processor - SELECTED MODEL (Mid-tier $0.25)
+  gpt5_mini_simple:
+    enabled: true
+    name: "GPT-5 Mini Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-mini"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt5_mini_simple_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.25
+      cached_input_cost_per_1m_tokens: 0.025
+      output_cost_per_1m_tokens: 2.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Nano Simple Processor - SELECTED MODEL (Ultra budget $0.05)
+  gpt5_nano_simple:
+    enabled: true
+    name: "GPT-5 Nano Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-nano"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt5_nano_simple_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.05
+      cached_input_cost_per_1m_tokens: 0.005
+      output_cost_per_1m_tokens: 0.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Chat Latest Simple Processor
+  gpt5_chat_latest_simple:
+    enabled: false # DISABLED: Duplicate of gpt-5
+    name: "GPT-5 Chat Latest Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-chat-latest"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt5_chat_latest_simple_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.25
+      cached_input_cost_per_1m_tokens: 0.125
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Simple Processor
+  gpt41_simple:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt41_simple_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 2.00
+      cached_input_cost_per_1m_tokens: 0.50
+      output_cost_per_1m_tokens: 8.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Mini Simple Processor
+  gpt41_mini_simple:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Mini Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1-mini"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt41_mini_simple_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.40
+      cached_input_cost_per_1m_tokens: 0.10
+      output_cost_per_1m_tokens: 1.60
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Nano Simple Processor
+  gpt41_nano_simple:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Nano Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1-nano"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt41_nano_simple_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.10
+      cached_input_cost_per_1m_tokens: 0.025
+      output_cost_per_1m_tokens: 0.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4o Simple Processor
+  gpt4o_simple:
+    enabled: false # DISABLED: Over $2.00 budget limit
+    name: "GPT-4o Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4o"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt4o_simple_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 2.50
+      cached_input_cost_per_1m_tokens: 1.25
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O4-Mini Simple Processor
+  o4_mini_simple:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "O4-Mini Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o4-mini"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/o4_mini_simple_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.275
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O3-Mini Simple Processor
+  o3_mini_simple:
+    enabled: true
+    name: "O3-Mini Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o3-mini"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/o3_mini_simple_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.55
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O1-Mini Simple Processor - SELECTED MODEL (Reasoning $1.10)
+  o1_mini_simple:
+    enabled: false
+    name: "O1-Mini Simple"
+    class_name: "OpenAISimpleApproach"
+    module: "processors.openai_simple"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o1-mini"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/o1_mini_simple_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.55
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4o-mini Chunked Processor (based on 08_01_25.py implementation)
+  gpt4o_mini_chunked:
+    enabled: false
+    name: "GPT-4o-mini Chunked"
+    class_name: "OpenAIChunkedApproach"
+    module: "processors.openai_chunked"
+
+    config:
+      api_key: "${OPENAI_API_KEY}" # Environment variable
+      model: "gpt-4o-mini" # Model to use
+      chunk_size: 5 # Number of items to process per chunk
+      text_extraction_method: "paddleocr" # Method for text extraction
+      ocr_lang: "german" # PaddleOCR language
+      use_textline_orientation: true # Use text line orientation in PaddleOCR
+      # No image downscaling needed - only sends text to OpenAI
+      results_file: "../results/gpt4o_mini_chunked_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      # Pricing for gpt-4o-mini (per 1M tokens) - text only
+      input_cost_per_1m_tokens: 0.15 # $0.15 per 1M input tokens
+      output_cost_per_1m_tokens: 0.60 # $0.60 per 1M output tokens
+
+    rate_limits:
+      requests_per_minute: 500 # OpenAI rate limits for gpt-4o-mini
+      tokens_per_minute: 200000
+
+  # GPT-4o-mini Enhanced Processor (based on 30_12_24.py implementation) - SELECTED MODEL (Current baseline $0.15)
+  gpt4o_mini_enhanced:
+    enabled: true
+    name: "GPT-4o-mini Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}" # Environment variable
+      model: "gpt-4o-mini" # Model to use
+      language: "german" # Language for prompts and descriptions
+      currency_default: "EUR" # Default currency for German receipts
+      text_extraction_method: "paddleocr" # Method for text extraction
+      ocr_lang: "german" # PaddleOCR language
+      use_textline_orientation: true # Use text line orientation in PaddleOCR
+      # No image downscaling needed - only sends text to OpenAI
+      results_file: "../results/gpt4o_mini_enhanced_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      # Pricing for gpt-4o-mini (per 1M tokens) - text only
+      input_cost_per_1m_tokens: 0.15 # $0.15 per 1M input tokens
+      output_cost_per_1m_tokens: 0.60 # $0.60 per 1M output tokens
+
+    rate_limits:
+      requests_per_minute: 500 # OpenAI rate limits for gpt-4o-mini
+      tokens_per_minute: 200000
+
+  # GPT-5 Enhanced Processor - SELECTED MODEL (Latest flagship $1.25)
+  gpt5_enhanced:
+    enabled: false
+    name: "GPT-5 Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt5_enhanced_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.25
+      cached_input_cost_per_1m_tokens: 0.125
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Mini Enhanced Processor - SELECTED MODEL (Mid-tier $0.25)
+  gpt5_mini_enhanced:
+    enabled: true
+    name: "GPT-5 Mini Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-mini"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt5_mini_enhanced_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.25
+      cached_input_cost_per_1m_tokens: 0.025
+      output_cost_per_1m_tokens: 2.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Nano Enhanced Processor - SELECTED MODEL (Ultra budget $0.05)
+  gpt5_nano_enhanced:
+    enabled: true
+    name: "GPT-5 Nano Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-nano"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt5_nano_enhanced_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.05
+      cached_input_cost_per_1m_tokens: 0.005
+      output_cost_per_1m_tokens: 0.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Enhanced Processor
+  gpt41_enhanced:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt41_enhanced_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 2.00
+      cached_input_cost_per_1m_tokens: 0.50
+      output_cost_per_1m_tokens: 8.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Mini Enhanced Processor
+  gpt41_mini_enhanced:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Mini Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1-mini"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt41_mini_enhanced_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.40
+      cached_input_cost_per_1m_tokens: 0.10
+      output_cost_per_1m_tokens: 1.60
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Nano Enhanced Processor
+  gpt41_nano_enhanced:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Nano Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1-nano"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt41_nano_enhanced_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.10
+      cached_input_cost_per_1m_tokens: 0.025
+      output_cost_per_1m_tokens: 0.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4o Enhanced Processor
+  gpt4o_enhanced:
+    enabled: false # DISABLED: Over $2.00 budget limit
+    name: "GPT-4o Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4o"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/gpt4o_enhanced_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 2.50
+      cached_input_cost_per_1m_tokens: 1.25
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O4-Mini Enhanced Processor
+  o4_mini_enhanced:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "O4-Mini Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o4-mini"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/o4_mini_enhanced_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.275
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O3-Mini Enhanced Processor
+  o3_mini_enhanced:
+    enabled: true
+    name: "O3-Mini Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o3-mini"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/o3_mini_enhanced_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.55
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O1-Mini Enhanced Processor - SELECTED MODEL (Reasoning $1.10)
+  o1_mini_enhanced:
+    enabled: false
+    name: "O1-Mini Enhanced"
+    class_name: "OpenAIEnhancedApproach"
+    module: "processors.openai_enhanced"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o1-mini"
+      language: "german"
+      currency_default: "EUR"
+      text_extraction_method: "paddleocr"
+      ocr_lang: "german"
+      use_textline_orientation: true
+      results_file: "../results/o1_mini_enhanced_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.55
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4o-mini Vision Processor (sends images directly to GPT-4o-mini) - Full Resolution - SELECTED MODEL (Current baseline $0.15)
+  gpt4o_mini_vision:
+    enabled: true
+    name: "GPT-4o-mini Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}" # Environment variable
+      model: "gpt-4o-mini" # Model to use
+      language: "german" # Language for prompts and descriptions
+      currency_default: "EUR" # Default currency for German receipts
+      # Image preprocessing for cost optimization
+      enable_image_downscaling: false # Disable image downscaling for full resolution
+      max_image_dimension: 4000 # Allow large images
+      downscaling_quality: 95 # High quality if downscaling is needed
+      results_file: "../results/gpt4o_mini_vision_full_results.json"
+
+    cost_model:
+      type: "per_token"
+      # Pricing for gpt-4o-mini (per 1M tokens)
+      input_cost_per_1m_tokens: 0.15 # $0.15 per 1M input tokens (includes image tokens)
+      output_cost_per_1m_tokens: 0.60 # $0.60 per 1M output tokens
+
+    rate_limits:
+      requests_per_minute: 500 # OpenAI rate limits for gpt-4o-mini
+      tokens_per_minute: 200000
+
+  # GPT-4o-mini Vision Processor (sends images directly to GPT-4o-mini) - Downscaled - SELECTED MODEL (Current baseline $0.15)
+  gpt4o_mini_vision_downscaled:
+    enabled: true
+    name: "GPT-4o-mini Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}" # Environment variable
+      model: "gpt-4o-mini" # Model to use
+      language: "german" # Language for prompts and descriptions
+      currency_default: "EUR" # Default currency for German receipts
+      # Image preprocessing for cost optimization
+      enable_image_downscaling: true # Enable image downscaling to reduce token costs
+      max_image_dimension: 1600 # Maximum width/height in pixels
+      downscaling_quality: 85 # JPEG quality (1-100)
+      results_file: "../results/gpt4o_mini_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      # Pricing for gpt-4o-mini (per 1M tokens)
+      input_cost_per_1m_tokens: 0.15 # $0.15 per 1M input tokens (includes image tokens)
+      output_cost_per_1m_tokens: 0.60 # $0.60 per 1M output tokens
+
+    rate_limits:
+      requests_per_minute: 500 # OpenAI rate limits for gpt-4o-mini
+      tokens_per_minute: 200000
+
+  # GPT-5 Vision Processor (Downscaled) - SELECTED MODEL (Latest flagship $1.25)
+  gpt5_vision_downscaled:
+    enabled: false
+    name: "GPT-5 Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/gpt5_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.25
+      cached_input_cost_per_1m_tokens: 0.125
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Mini Vision Processor (Downscaled) - SELECTED MODEL (Mid-tier $0.25)
+  gpt5_mini_vision_downscaled:
+    enabled: true
+    name: "GPT-5 Mini Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/gpt5_mini_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.25
+      cached_input_cost_per_1m_tokens: 0.025
+      output_cost_per_1m_tokens: 2.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Nano Vision Processor (Downscaled) - SELECTED MODEL (Ultra budget $0.05)
+  gpt5_nano_vision_downscaled:
+    enabled: true
+    name: "GPT-5 Nano Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-nano"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/gpt5_nano_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.05
+      cached_input_cost_per_1m_tokens: 0.005
+      output_cost_per_1m_tokens: 0.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Vision Processor (Downscaled)
+  gpt41_vision_downscaled:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/gpt41_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 2.00
+      cached_input_cost_per_1m_tokens: 0.50
+      output_cost_per_1m_tokens: 8.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Mini Vision Processor (Downscaled)
+  gpt41_mini_vision_downscaled:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Mini Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/gpt41_mini_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.40
+      cached_input_cost_per_1m_tokens: 0.10
+      output_cost_per_1m_tokens: 1.60
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Nano Vision Processor (Downscaled)
+  gpt41_nano_vision_downscaled:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Nano Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1-nano"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/gpt41_nano_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.10
+      cached_input_cost_per_1m_tokens: 0.025
+      output_cost_per_1m_tokens: 0.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4o Vision Processor (Downscaled)
+  gpt4o_vision_downscaled:
+    enabled: false # DISABLED: Over $2.00 budget limit
+    name: "GPT-4o Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4o"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/gpt4o_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 2.50
+      cached_input_cost_per_1m_tokens: 1.25
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O4-Mini Vision Processor (Downscaled)
+  o4_mini_vision_downscaled:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "O4-Mini Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o4-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/o4_mini_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.275
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O3-Mini Vision Processor (Downscaled)
+  o3_mini_vision_downscaled:
+    enabled: false # DISABLED: Model does not support image inputs
+    name: "O3-Mini Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o3-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/o3_mini_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.55
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O1-Mini Vision Processor (Downscaled) - SELECTED MODEL (Reasoning $1.10)
+  o1_mini_vision_downscaled:
+    enabled: false # DISABLED: Model deprecated by OpenAI, does not support system messages or structured output
+    name: "O1-Mini Vision (Downscaled)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o1-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: true
+      max_image_dimension: 1600
+      downscaling_quality: 85
+      results_file: "../results/o1_mini_vision_downscaled_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.55
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Processor (Full Resolution) - SELECTED MODEL (Latest flagship $1.25)
+  gpt5_vision:
+    enabled: false
+    name: "GPT-5 Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/gpt5_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.25
+      cached_input_cost_per_1m_tokens: 0.125
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Mini Processor (Full Resolution) - SELECTED MODEL (Mid-tier $0.25)
+  gpt5_mini_vision:
+    enabled: true
+    name: "GPT-5 Mini Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/gpt5_mini_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.25
+      cached_input_cost_per_1m_tokens: 0.025
+      output_cost_per_1m_tokens: 2.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Nano Processor (Full Resolution) - SELECTED MODEL (Ultra budget $0.05)
+  gpt5_nano_vision:
+    enabled: true
+    name: "GPT-5 Nano Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-nano"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/gpt5_nano_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.05
+      cached_input_cost_per_1m_tokens: 0.005
+      output_cost_per_1m_tokens: 0.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-5 Chat Latest Processor (Full Resolution)
+  gpt5_chat_latest_vision:
+    enabled: false # DISABLED: Duplicate of gpt-5
+    name: "GPT-5 Chat Latest Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-5-chat-latest"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/gpt5_chat_latest_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.25
+      cached_input_cost_per_1m_tokens: 0.125
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Processor (Full Resolution)
+  gpt41_vision:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/gpt41_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 2.00
+      cached_input_cost_per_1m_tokens: 0.50
+      output_cost_per_1m_tokens: 8.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Mini Processor (Full Resolution)
+  gpt41_mini_vision:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Mini Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/gpt41_mini_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.40
+      cached_input_cost_per_1m_tokens: 0.10
+      output_cost_per_1m_tokens: 1.60
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4.1 Nano Processor (Full Resolution)
+  gpt41_nano_vision:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "GPT-4.1 Nano Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4.1-nano"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/gpt41_nano_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 0.10
+      cached_input_cost_per_1m_tokens: 0.025
+      output_cost_per_1m_tokens: 0.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # GPT-4o Processor (Full Resolution) - Updated pricing
+  gpt4o_vision:
+    enabled: false # DISABLED: Over $2.00 budget limit
+    name: "GPT-4o Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4o"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/gpt4o_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 2.50
+      cached_input_cost_per_1m_tokens: 1.25
+      output_cost_per_1m_tokens: 10.00
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O4-Mini Processor (Full Resolution)
+  o4_mini_vision:
+    enabled: false # DISABLED: Not selected for comparison
+    name: "O4-Mini Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o4-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/o4_mini_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.275
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O3-Mini Processor (Full Resolution)
+  o3_mini_vision:
+    enabled: false # DISABLED: Model does not support image inputs
+    name: "O3-Mini Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o3-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/o3_mini_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.55
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # O1-Mini Processor (Full Resolution) - SELECTED MODEL (Reasoning $1.10)
+  o1_mini_vision:
+    enabled: false # DISABLED: Model deprecated by OpenAI, does not support system messages or structured output
+    name: "O1-Mini Vision (Full Resolution)"
+    class_name: "OpenAIVisionApproach"
+    module: "processors.openai_vision"
+
+    config:
+      api_key: "${OPENAI_API_KEY}"
+      model: "o1-mini"
+      language: "german"
+      currency_default: "EUR"
+      enable_image_downscaling: false
+      max_image_dimension: 4000
+      downscaling_quality: 95
+      results_file: "../results/o1_mini_vision_results.json"
+
+    cost_model:
+      type: "per_token"
+      input_cost_per_1m_tokens: 1.10
+      cached_input_cost_per_1m_tokens: 0.55
+      output_cost_per_1m_tokens: 4.40
+
+    rate_limits:
+      requests_per_minute: 500
+      tokens_per_minute: 200000
+
+  # Regex-based Receipt Processing - BASELINE COMPARISON
+  regex:
+    enabled: true
+    name: "Regex-based Extraction"
+    class_name: "RegexApproach"
+    module: "processors.regex"
+
+    config:
+      ocr_lang: "german"
+      use_angle_cls: true
+      det_db_thresh: 0.2 # Lower threshold for text detection
+      det_db_unclip_ratio: 1.6 # Increase to merge nearby text
+      log_level: "DEBUG" # Detailed logging for pattern analysis
+      save_unparsed_lines: true # Save failed lines for analysis
+      results_file: "../results/regex_results.json"
+
+      # OCR Caching configuration
+      caching:
+        enabled: true
+        cache_dir: "../cache/ocr"
+        ttl_hours: 168 # 1 week cache TTL
+
+    cost_model:
+      type: "self_hosted"
+      setup_cost: 50 # Minimal setup cost for regex patterns
+      monthly_operational_cost: 10 # Low operational cost
+      developer_hours: 10 # Pattern development time
+      hourly_rate: 75
+
+    rate_limits: null # No API rate limits for local processing
+
+# Evaluation settings
+evaluation:
+  # Ground truth configuration
+  ground_truth:
+    directory: "../data/ground_truth"
+    format: "json" # json, csv
+    filename_pattern: "{receipt_id}.json"
+
+    # Webapp integration for ground truth
+    webapp_detection:
+      scan_subdirectories: true # Look for webapp results in subdirectories
+      expected_structure: # Expected webapp folder structure
+        images_dir: "images"
+        output_dir: "output"
+        input_dir: "input" # Optional
+      ground_truth_file_patterns: # Patterns to identify ground truth files
+        - "*edited*.json" # Files with 'edited' in the name (webapp standard)
+        - "*reviewed*.json" # Files with 'reviewed' in the name
+        - "batch_processed_receipts_edited.json" # Specific webapp output file
+      quality_thresholds:
+        min_reviewed_receipts: 1 # Minimum number of reviewed receipts
+        min_quality_score: 0.5 # Minimum quality score (0-1)
+        max_critical_issues_percent: 10 # Max 10% of receipts can have critical issues
+
+  # Metrics to calculate
+  metrics:
+    - "field_accuracy"
+    - "line_item_accuracy"
+    - "overall_accuracy"
+    - "processing_time"
+    - "cost_per_document"
+    - "confidence_scores"
+    - "webapp_ground_truth_quality" # New metric for webapp data
+
+  # Statistical analysis
+  statistical_tests:
+    significance_level: 0.05
+    multiple_comparison_correction: "bonferroni"
+
+  # Export formats
+  export_formats:
+    - "json"
+    - "csv"
+    - "html_report"
+
+# Logging configuration
+logging:
+  level: "DEBUG" # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "../logs/benchmarking.log"
+  console: true

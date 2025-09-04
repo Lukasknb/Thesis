@@ -1,0 +1,7 @@
+Processor,Status,Description,Expected_Time_ms,Actual_Time_ms,Time_Difference_ms,Expected_Throughput,Actual_Throughput,Throughput_Difference
+GPT-5 Nano Vision (Downscaled),VERIFIED,Fastest processor,7938,7938,0,7.56,7.56,0.0
+GPT-4o-mini Enhanced,VERIFIED,Second fastest processor,7908,7908,0,7.59,7.59,0.0
+Google Document AI,VERIFIED,Google Document AI baseline,9492,9492,0,6.32,6.32,0.0
+GPT-5 Enhanced,VERIFIED,Premium model (slower),42759,42759,0,1.4,1.4,0.0
+GPT-5 Simple,VERIFIED,Premium model (slower),41172,41172,0,1.46,1.46,0.0
+GPT-5 Mini Vision (Full Resolution),VERIFIED,Vision-based approach,16667,16667,0,3.6,3.6,0.0

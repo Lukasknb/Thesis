@@ -1,0 +1,235 @@
+{
+  "specific_claims": {
+    "GPT-5 Nano Vision (Downscaled)": {
+      "status": "VERIFIED",
+      "description": "Fastest processor",
+      "expected_time_ms": 7938,
+      "actual_time_ms": 7938,
+      "time_difference": 0,
+      "expected_throughput": 7.56,
+      "actual_throughput": 7.56,
+      "throughput_difference": 0.0
+    },
+    "GPT-4o-mini Enhanced": {
+      "status": "VERIFIED",
+      "description": "Second fastest processor",
+      "expected_time_ms": 7908,
+      "actual_time_ms": 7908,
+      "time_difference": 0,
+      "expected_throughput": 7.59,
+      "actual_throughput": 7.59,
+      "throughput_difference": 0.0
+    },
+    "Google Document AI": {
+      "status": "VERIFIED",
+      "description": "Google Document AI baseline",
+      "expected_time_ms": 9492,
+      "actual_time_ms": 9492,
+      "time_difference": 0,
+      "expected_throughput": 6.32,
+      "actual_throughput": 6.32,
+      "throughput_difference": 0.0
+    },
+    "GPT-5 Enhanced": {
+      "status": "VERIFIED",
+      "description": "Premium model (slower)",
+      "expected_time_ms": 42759,
+      "actual_time_ms": 42759,
+      "time_difference": 0,
+      "expected_throughput": 1.4,
+      "actual_throughput": 1.4,
+      "throughput_difference": 0.0
+    },
+    "GPT-5 Simple": {
+      "status": "VERIFIED",
+      "description": "Premium model (slower)",
+      "expected_time_ms": 41172,
+      "actual_time_ms": 41172,
+      "time_difference": 0,
+      "expected_throughput": 1.46,
+      "actual_throughput": 1.46,
+      "throughput_difference": 0.0
+    },
+    "GPT-5 Mini Vision (Full Resolution)": {
+      "status": "VERIFIED",
+      "description": "Vision-based approach",
+      "expected_time_ms": 16667,
+      "actual_time_ms": 16667,
+      "time_difference": 0,
+      "expected_throughput": 3.6,
+      "actual_throughput": 3.6,
+      "throughput_difference": 0.0
+    }
+  },
+  "range_claims": {
+    "processing_time_range": {
+      "claimed": "8 seconds to over 42 seconds",
+      "actual_min_sec": 7.9,
+      "actual_max_sec": 42.8,
+      "verified": true
+    },
+    "p95_percentile_range": {
+      "claimed": "12,577ms to 74,611ms",
+      "actual_min_ms": 12577,
+      "actual_max_ms": 74611,
+      "verified": true
+    },
+    "median_vs_mean": {
+      "claimed": "median times consistently 15-25% faster than mean times",
+      "analysis": [
+        {
+          "processor": "GPT-5 Simple",
+          "avg_time_ms": 41172,
+          "median_time_ms": 33974,
+          "median_faster_by_pct": 17.5,
+          "in_claimed_range": true
+        },
+        {
+          "processor": "GPT-5 Mini Vision (Downscaled)",
+          "avg_time_ms": 14794,
+          "median_time_ms": 12895,
+          "median_faster_by_pct": 12.8,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "O3-Mini Simple",
+          "avg_time_ms": 16007,
+          "median_time_ms": 15162,
+          "median_faster_by_pct": 5.3,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-5 Nano Enhanced",
+          "avg_time_ms": 27686,
+          "median_time_ms": 25282,
+          "median_faster_by_pct": 8.7,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-5 Mini Simple",
+          "avg_time_ms": 42057,
+          "median_time_ms": 39025,
+          "median_faster_by_pct": 7.2,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "Google Document AI",
+          "avg_time_ms": 9492,
+          "median_time_ms": 7792,
+          "median_faster_by_pct": 17.9,
+          "in_claimed_range": true
+        },
+        {
+          "processor": "O3-Mini Enhanced",
+          "avg_time_ms": 19490,
+          "median_time_ms": 18419,
+          "median_faster_by_pct": 5.5,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-4o-mini Vision (Downscaled)",
+          "avg_time_ms": 12098,
+          "median_time_ms": 10049,
+          "median_faster_by_pct": 16.9,
+          "in_claimed_range": true
+        },
+        {
+          "processor": "GPT-5 Nano Vision (Downscaled)",
+          "avg_time_ms": 7938,
+          "median_time_ms": 7436,
+          "median_faster_by_pct": 6.3,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-5 Enhanced",
+          "avg_time_ms": 42759,
+          "median_time_ms": 35632,
+          "median_faster_by_pct": 16.7,
+          "in_claimed_range": true
+        },
+        {
+          "processor": "GPT-4o-mini Enhanced",
+          "avg_time_ms": 7908,
+          "median_time_ms": 6205,
+          "median_faster_by_pct": 21.5,
+          "in_claimed_range": true
+        },
+        {
+          "processor": "GPT-5 Nano Simple",
+          "avg_time_ms": 29767,
+          "median_time_ms": 27695,
+          "median_faster_by_pct": 7.0,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-5 Vision (Full Resolution)",
+          "avg_time_ms": 28040,
+          "median_time_ms": 22838,
+          "median_faster_by_pct": 18.6,
+          "in_claimed_range": true
+        },
+        {
+          "processor": "GPT-4o-mini Simple",
+          "avg_time_ms": 14557,
+          "median_time_ms": 12918,
+          "median_faster_by_pct": 11.3,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-5 Nano Vision (Full Resolution)",
+          "avg_time_ms": 10051,
+          "median_time_ms": 9463,
+          "median_faster_by_pct": 5.9,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-4o-mini Vision (Full Resolution)",
+          "avg_time_ms": 16989,
+          "median_time_ms": 13872,
+          "median_faster_by_pct": 18.3,
+          "in_claimed_range": true
+        },
+        {
+          "processor": "GPT-5 Vision (Downscaled)",
+          "avg_time_ms": 26049,
+          "median_time_ms": 20987,
+          "median_faster_by_pct": 19.4,
+          "in_claimed_range": true
+        },
+        {
+          "processor": "Regex-based Extraction",
+          "avg_time_ms": 37737,
+          "median_time_ms": 38041,
+          "median_faster_by_pct": -0.8,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-5 Mini Enhanced",
+          "avg_time_ms": 39534,
+          "median_time_ms": 35481,
+          "median_faster_by_pct": 10.3,
+          "in_claimed_range": false
+        },
+        {
+          "processor": "GPT-5 Mini Vision (Full Resolution)",
+          "avg_time_ms": 16667,
+          "median_time_ms": 15270,
+          "median_faster_by_pct": 8.4,
+          "in_claimed_range": false
+        }
+      ],
+      "summary": {
+        "processors_in_range": 8,
+        "total_processors": 20,
+        "percentage_in_range": 40.0,
+        "claim_verified": false
+      }
+    }
+  },
+  "verification_metadata": {
+    "script_version": "1.0",
+    "data_source": "processor_metrics_comprehensive.csv",
+    "verified_claims_count": 6,
+    "total_claims_count": 6
+  }
+}

@@ -1,0 +1,14 @@
+Field_Type,Field_Name,Present_Count,Total_Count,Coverage_Percentage
+Document,store_name,300,300,100.0
+Document,total_amount,300,300,100.0
+Document,currency,300,300,100.0
+Document,transaction_date,0,300,0.0
+Document,transaction_time,0,300,0.0
+Document,payment_method,0,300,0.0
+Document,subtotal,0,300,0.0
+Document,tax_amount,0,300,0.0
+Line Item,name,2369,2370,99.957805907173
+Line Item,quantity,2370,2370,100.0
+Line Item,unit_price,2368,2370,99.915611814346
+Line Item,total_price,237,2370,10.0
+Line Item,tax_class,0,2370,0.0

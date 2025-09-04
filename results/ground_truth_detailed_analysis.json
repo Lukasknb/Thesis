@@ -1,0 +1,346 @@
+{
+  "composite_analysis": {
+    "total_items": 2370,
+    "composite_items": 238,
+    "standard_items": 2132,
+    "composite_percentage": 10.042194092827005,
+    "standard_percentage": 89.957805907173,
+    "examples": [
+      {
+        "text": "VAL.M.FR.ORAN.6X1L",
+        "quantity": 4,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      },
+      {
+        "text": "PREST.RIESL.0,75L",
+        "quantity": 1,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      },
+      {
+        "text": "BOETZ.GBG.0,75L",
+        "quantity": 1,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      },
+      {
+        "text": "VAL.OR.MAN.ANAN.1L",
+        "quantity": 1,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      },
+      {
+        "text": "BIO E.MANDELN 200G",
+        "quantity": 1,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      },
+      {
+        "text": "BIO E.MANDELN 200G",
+        "quantity": 1,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      },
+      {
+        "text": "BIO E.MANDELN 200G",
+        "quantity": 1,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      },
+      {
+        "text": "BIO E.MANDELN 200G",
+        "quantity": 1,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      },
+      {
+        "text": "HEINEKEN 6X0,",
+        "quantity": 2,
+        "pattern": "\\d+\\s*x\\s*\\d+"
+      },
+      {
+        "text": "MOSKOV, VODKA 0,5L",
+        "quantity": 1,
+        "pattern": "\\d+\\s*(g|kg|ml|l|stk|stück|x|pack|liter)\\b"
+      }
+    ]
+  },
+  "promotional_analysis": {
+    "total_receipts": 300,
+    "promotional_receipts": 83,
+    "standard_receipts": 217,
+    "promotional_percentage": 27.666666666666668,
+    "standard_percentage": 72.33333333333334,
+    "examples": [
+      {
+        "receipt_index": 0,
+        "store": "E EDEKA",
+        "total": 97.07,
+        "indicators": [
+          "Promotional keyword: 'coupon' in 'coupon ruegenwalder'"
+        ]
+      },
+      {
+        "receipt_index": 1,
+        "store": "EDEKA",
+        "total": 63.04,
+        "indicators": [
+          "Significant price variation: IGLO GEM.ID.ITALI. (expected: 339.00, paid: 3.39)"
+        ]
+      },
+      {
+        "receipt_index": 39,
+        "store": "EDEKA",
+        "total": 59.55,
+        "indicators": [
+          "High quantity item: SWM LAC JOGHU  (qty: 6)"
+        ]
+      },
+      {
+        "receipt_index": 41,
+        "store": "EDEKA",
+        "total": 26.9,
+        "indicators": [
+          "High quantity item: KINDERBUCH (qty: 6)"
+        ]
+      },
+      {
+        "receipt_index": 43,
+        "store": "E EDEKA",
+        "total": 58.91,
+        "indicators": [
+          "High quantity item: ORO TOMATENMA (qty: 224)"
+        ]
+      },
+      {
+        "receipt_index": 59,
+        "store": "E\nEDEKA",
+        "total": 9.8,
+        "indicators": [
+          "Significant price variation: B.L.SCHLAGRAHM (expected: 4.77, paid: 3.33)"
+        ]
+      },
+      {
+        "receipt_index": 64,
+        "store": "EDEKA",
+        "total": 7.45,
+        "indicators": [
+          "Promotional keyword: '%' in '10%auf div warengr'"
+        ]
+      },
+      {
+        "receipt_index": 66,
+        "store": "Kaufland",
+        "total": 71.1,
+        "indicators": [
+          "High quantity item: SWM H-MilchProtein (qty: 6)",
+          "High quantity item: K.Speisequark (qty: 12)"
+        ]
+      },
+      {
+        "receipt_index": 67,
+        "store": "EDEKA",
+        "total": 40.3,
+        "indicators": [
+          "Promotional keyword: 'coupon' in 'coupon fett, öle & butt'",
+          "Promotional keyword: 'coupon' in 'coupon fett, öle & butt'"
+        ]
+      },
+      {
+        "receipt_index": 76,
+        "store": "Kaufland",
+        "total": 23.54,
+        "indicators": [
+          "High quantity item: Red Bull Energy (qty: 8)"
+        ]
+      }
+    ]
+  },
+  "store_analysis": {
+    "total_receipts": 300,
+    "unique_stores": 28,
+    "store_distribution": {
+      "Kaufland": {
+        "count": 72,
+        "percentage": 24.0
+      },
+      "LIDL": {
+        "count": 36,
+        "percentage": 12.0
+      },
+      "Netto": {
+        "count": 36,
+        "percentage": 12.0
+      },
+      "EDEKA": {
+        "count": 35,
+        "percentage": 11.666666666666666
+      },
+      "REWE": {
+        "count": 35,
+        "percentage": 11.666666666666666
+      },
+      "E\nEDEKA": {
+        "count": 23,
+        "percentage": 7.666666666666666
+      },
+      "NORMA": {
+        "count": 13,
+        "percentage": 4.333333333333334
+      },
+      "LODL": {
+        "count": 11,
+        "percentage": 3.6666666666666665
+      },
+      "E EDEKA": {
+        "count": 6,
+        "percentage": 2.0
+      },
+      "LÅDL": {
+        "count": 6,
+        "percentage": 2.0
+      },
+      "PENNY-MARKT GmbH": {
+        "count": 5,
+        "percentage": 1.6666666666666667
+      },
+      "PENNY-MARKT GMBH": {
+        "count": 5,
+        "percentage": 1.6666666666666667
+      },
+      "KODL": {
+        "count": 2,
+        "percentage": 0.6666666666666667
+      },
+      "E neukauf": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "F\nLOEKA": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "E": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "E\n&\nEDEKA": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "E&frostel\nEDEKA": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "fland": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "LDLTABAR": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "LADL": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "LODLO": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "L4DL": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "LDL": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "LODOL": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "WWW.NETTO-ONLINE.DE": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "AK PENNY-MARKT GMBH": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      },
+      "REWE:b4:28:99:2b:75:48:00": {
+        "count": 1,
+        "percentage": 0.33333333333333337
+      }
+    },
+    "top_stores": {
+      "Kaufland": 72,
+      "LIDL": 36,
+      "Netto": 36,
+      "EDEKA": 35,
+      "REWE": 35
+    }
+  },
+  "complexity_analysis": {
+    "total_receipts": 300,
+    "min_items": 1,
+    "max_items": 53,
+    "mean_items": 7.9,
+    "median_items": 5.5,
+    "std_items": 7.25005747103658,
+    "item_distribution": {
+      "q25": 3.0,
+      "q75": 10.0
+    }
+  },
+  "field_coverage": {
+    "store_name": {
+      "present": 300,
+      "total": 300,
+      "coverage_percentage": 100.0
+    },
+    "total_amount": {
+      "present": 300,
+      "total": 300,
+      "coverage_percentage": 100.0
+    },
+    "transaction_date": {
+      "present": 0,
+      "total": 300,
+      "coverage_percentage": 0.0
+    },
+    "transaction_time": {
+      "present": 0,
+      "total": 300,
+      "coverage_percentage": 0.0
+    },
+    "currency": {
+      "present": 300,
+      "total": 300,
+      "coverage_percentage": 100.0
+    },
+    "payment_method": {
+      "present": 0,
+      "total": 300,
+      "coverage_percentage": 0.0
+    },
+    "name": {
+      "present": 2369,
+      "total": 2370,
+      "coverage_percentage": 99.957805907173
+    },
+    "quantity": {
+      "present": 2370,
+      "total": 2370,
+      "coverage_percentage": 100.0
+    },
+    "unit_price": {
+      "present": 2368,
+      "total": 2370,
+      "coverage_percentage": 99.915611814346
+    },
+    "total_price": {
+      "present": 237,
+      "total": 2370,
+      "coverage_percentage": 10.0
+    },
+    "tax_class": {
+      "present": 0,
+      "total": 2370,
+      "coverage_percentage": 0.0
+    }
+  }
+}

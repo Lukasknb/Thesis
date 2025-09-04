@@ -1,0 +1,26 @@
+field_name,processor,accuracy,sample_size,std_dev
+store_street,GPT-5 Mini Vision (Downscaled),96.93877551020408,1,0
+store_street,Google Document AI,100.0,1,0
+store_street,GPT-5 Enhanced,96.0,1,0
+store_street,GPT-4o-mini Enhanced,94.89795918367348,1,0
+store_street,GPT-5 Mini Enhanced,94.89795918367348,1,0
+store_city,GPT-5 Mini Vision (Downscaled),95.91836734693877,1,0
+store_city,Google Document AI,100.0,1,0
+store_city,GPT-5 Enhanced,98.0,1,0
+store_city,GPT-4o-mini Enhanced,94.89795918367348,1,0
+store_city,GPT-5 Mini Enhanced,94.89795918367348,1,0
+store_zip_code,GPT-5 Mini Vision (Downscaled),100.0,1,0
+store_zip_code,Google Document AI,100.0,1,0
+store_zip_code,GPT-5 Enhanced,98.0,1,0
+store_zip_code,GPT-4o-mini Enhanced,98.9795918367347,1,0
+store_zip_code,GPT-5 Mini Enhanced,98.9795918367347,1,0
+receipt_total,GPT-5 Mini Vision (Downscaled),98.9795918367347,1,0
+receipt_total,Google Document AI,98.9795918367347,1,0
+receipt_total,GPT-5 Enhanced,98.0,1,0
+receipt_total,GPT-4o-mini Enhanced,93.87755102040816,1,0
+receipt_total,GPT-5 Mini Enhanced,96.93877551020408,1,0
+currency,GPT-5 Mini Vision (Downscaled),100.0,1,0
+currency,Google Document AI,100.0,1,0
+currency,GPT-5 Enhanced,100.0,1,0
+currency,GPT-4o-mini Enhanced,100.0,1,0
+currency,GPT-5 Mini Enhanced,100.0,1,0

@@ -1,0 +1,6 @@
+processor,precision,recall,false_positive_rate,false_negative_rate,promotional_receipts,non_promotional_receipts,promotional_accuracy,non_promotional_accuracy,promotional_impact_percentage_points,total_receipts,total_line_items_gt,total_line_items_extracted,quantity_price_misalignment_rate,promotional_misinterpretation_rate,multiline_parsing_error_rate
+Google Document AI,0,0,0,0,0,300,0,1.0,100.0,300,0,0,0,0,0
+GPT-5 Enhanced,0,0,0,0,0,50,0,1.0,100.0,50,0,0,0,0,0
+GPT-5 Mini Enhanced,0,0,0,0,0,300,0,1.0,100.0,300,0,0,0,0,0
+GPT-5 Mini Vision,0,0,0,0,0,300,0,1.0,100.0,300,0,0,0,0,0
+GPT-4o-mini Enhanced,0,0,0,0,0,300,0,1.0,100.0,300,0,0,0,0,0

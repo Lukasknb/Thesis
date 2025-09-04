@@ -1,0 +1,73 @@
+{
+  "total_receipts": 300,
+  "total_line_items": 2370,
+  "document_fields": {
+    "store_name": {
+      "count": 300,
+      "total": 300,
+      "percentage": 100.0
+    },
+    "total_amount": {
+      "count": 300,
+      "total": 300,
+      "percentage": 100.0
+    },
+    "currency": {
+      "count": 300,
+      "total": 300,
+      "percentage": 100.0
+    },
+    "transaction_date": {
+      "count": 0,
+      "total": 300,
+      "percentage": 0.0
+    },
+    "transaction_time": {
+      "count": 0,
+      "total": 300,
+      "percentage": 0.0
+    },
+    "payment_method": {
+      "count": 0,
+      "total": 300,
+      "percentage": 0.0
+    },
+    "subtotal": {
+      "count": 0,
+      "total": 300,
+      "percentage": 0.0
+    },
+    "tax_amount": {
+      "count": 0,
+      "total": 300,
+      "percentage": 0.0
+    }
+  },
+  "line_item_fields": {
+    "name": {
+      "count": 2369,
+      "total": 2370,
+      "percentage": 99.957805907173
+    },
+    "quantity": {
+      "count": 2370,
+      "total": 2370,
+      "percentage": 100.0
+    },
+    "unit_price": {
+      "count": 2368,
+      "total": 2370,
+      "percentage": 99.915611814346
+    },
+    "total_price": {
+      "count": 237,
+      "total": 2370,
+      "percentage": 10.0
+    },
+    "tax_class": {
+      "count": 0,
+      "total": 2370,
+      "percentage": 0.0
+    }
+  }
+}

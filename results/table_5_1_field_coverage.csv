@@ -1,0 +1,6 @@
+Field_Category,Coverage_Percentage,Coverage_Display
+"Primary Fields (store name, total amount, currency)",100.0,100%
+"Line-item Core Fields (names, quantities, unit prices)",99.915611814346,100%
+Line-item Subtotals,10.0,10%
+"Transaction Metadata (date, time, payment method)",0.0,0%
+"Tax Information (classifications, amounts)",0.0,0%

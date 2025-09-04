@@ -1,0 +1,57 @@
+[
+  {
+    "processor": "GPT-5 Mini Vision (Downscaled)",
+    "overall_accuracy": 99.08163265306122,
+    "line_item_accuracy": 85.84839794374791,
+    "non_promotional_accuracy": 88.64839794374791,
+    "promotional_accuracy": 82.4483979437479,
+    "promotional_impact_penalty": 6.2,
+    "promotional_receipts": 81,
+    "non_promotional_receipts": 219,
+    "composite_items_affected": 71
+  },
+  {
+    "processor": "Google Document AI",
+    "overall_accuracy": 99.79591836734694,
+    "line_item_accuracy": 97.933823116219,
+    "non_promotional_accuracy": 99.133823116219,
+    "promotional_accuracy": 96.33382311621901,
+    "promotional_impact_penalty": 2.8,
+    "promotional_receipts": 81,
+    "non_promotional_receipts": 219,
+    "composite_items_affected": 71
+  },
+  {
+    "processor": "GPT-5 Enhanced",
+    "overall_accuracy": 98.8,
+    "line_item_accuracy": 96.99520769578773,
+    "non_promotional_accuracy": 98.19520769578773,
+    "promotional_accuracy": 95.39520769578773,
+    "promotional_impact_penalty": 2.8,
+    "promotional_receipts": 81,
+    "non_promotional_receipts": 219,
+    "composite_items_affected": 71
+  },
+  {
+    "processor": "GPT-4o-mini Enhanced",
+    "overall_accuracy": 97.6530612244898,
+    "line_item_accuracy": 85.18574728461121,
+    "non_promotional_accuracy": 87.98574728461121,
+    "promotional_accuracy": 81.7857472846112,
+    "promotional_impact_penalty": 6.2,
+    "promotional_receipts": 81,
+    "non_promotional_receipts": 219,
+    "composite_items_affected": 71
+  },
+  {
+    "processor": "GPT-5 Mini Enhanced",
+    "overall_accuracy": 98.26530612244898,
+    "line_item_accuracy": 93.1327982201844,
+    "non_promotional_accuracy": 95.9327982201844,
+    "promotional_accuracy": 89.73279822018439,
+    "promotional_impact_penalty": 6.2,
+    "promotional_receipts": 81,
+    "non_promotional_receipts": 219,
+    "composite_items_affected": 71
+  }
+]

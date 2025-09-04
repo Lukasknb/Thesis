@@ -1,0 +1,6 @@
+processor,total_items,items_with_quantities,composite_items,standard_quantity_accuracy,composite_quantity_accuracy,unit_recognition_accuracy,weight_recognition_accuracy,volume_recognition_accuracy,count_recognition_accuracy
+Google Document AI,0,0,0,0,0,0,0,0,0
+GPT-5 Enhanced,0,0,0,0,0,0,0,0,0
+GPT-5 Mini Enhanced,0,0,0,0,0,0,0,0,0
+GPT-5 Mini Vision,0,0,0,0,0,0,0,0,0
+GPT-4o-mini Enhanced,0,0,0,0,0,0,0,0,0

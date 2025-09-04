@@ -1,0 +1,455 @@
+{
+  "confusion_data": {
+    "GPT-5 Mini Vision (Downscaled)": {
+      "0_O_substitutions": [],
+      "1_l_I_substitutions": [],
+      "6_G_substitutions": [],
+      "german_special_chars": [
+        [
+          "o",
+          "ö"
+        ],
+        [
+          "b",
+          "ß"
+        ]
+      ],
+      "number_letter_confusion": [],
+      "other_substitutions": [
+        [
+          " ",
+          "c"
+        ],
+        [
+          "2",
+          "1"
+        ]
+      ]
+    },
+    "Google Document AI": {
+      "0_O_substitutions": [],
+      "1_l_I_substitutions": [],
+      "6_G_substitutions": [],
+      "german_special_chars": [],
+      "number_letter_confusion": [],
+      "other_substitutions": [
+        [
+          "2",
+          "1"
+        ]
+      ]
+    },
+    "GPT-5 Enhanced": {
+      "0_O_substitutions": [],
+      "1_l_I_substitutions": [],
+      "6_G_substitutions": [],
+      "german_special_chars": [
+        [
+          "o",
+          "ö"
+        ]
+      ],
+      "number_letter_confusion": [],
+      "other_substitutions": [
+        [
+          " ",
+          "c"
+        ],
+        [
+          "6",
+          "5"
+        ],
+        [
+          "0",
+          "6"
+        ]
+      ]
+    },
+    "GPT-4o-mini Enhanced": {
+      "0_O_substitutions": [
+        [
+          "O",
+          "0"
+        ]
+      ],
+      "1_l_I_substitutions": [
+        [
+          "l",
+          "i"
+        ],
+        [
+          "l",
+          "1"
+        ]
+      ],
+      "6_G_substitutions": [],
+      "german_special_chars": [
+        [
+          "o",
+          "ö"
+        ],
+        [
+          "a",
+          "ä"
+        ]
+      ],
+      "number_letter_confusion": [],
+      "other_substitutions": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          " ",
+          "c"
+        ],
+        [
+          "6",
+          "5"
+        ],
+        [
+          "0",
+          "6"
+        ],
+        [
+          "3",
+          "5"
+        ],
+        [
+          "2",
+          "1"
+        ]
+      ]
+    },
+    "GPT-5 Mini Enhanced": {
+      "0_O_substitutions": [],
+      "1_l_I_substitutions": [
+        [
+          "l",
+          "i"
+        ]
+      ],
+      "6_G_substitutions": [],
+      "german_special_chars": [
+        [
+          "o",
+          "ö"
+        ],
+        [
+          "a",
+          "ä"
+        ],
+        [
+          "b",
+          "ß"
+        ]
+      ],
+      "number_letter_confusion": [],
+      "other_substitutions": [
+        [
+          " ",
+          "c"
+        ],
+        [
+          "6",
+          "5"
+        ],
+        [
+          "0",
+          "6"
+        ],
+        [
+          "2",
+          "1"
+        ]
+      ]
+    }
+  },
+  "statistics": {
+    "GPT-5 Mini Vision (Downscaled)": {
+      "0_O_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "1_l_I_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "6_G_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "german_special_chars": {
+        "count": 2,
+        "percentage": 50.0,
+        "examples": [
+          [
+            "o",
+            "ö"
+          ],
+          [
+            "b",
+            "ß"
+          ]
+        ]
+      },
+      "number_letter_confusion": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "other_substitutions": {
+        "count": 2,
+        "percentage": 50.0,
+        "examples": [
+          [
+            "2",
+            "1"
+          ],
+          [
+            " ",
+            "c"
+          ]
+        ]
+      },
+      "total_substitutions": 4
+    },
+    "Google Document AI": {
+      "0_O_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "1_l_I_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "6_G_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "german_special_chars": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "number_letter_confusion": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "other_substitutions": {
+        "count": 1,
+        "percentage": 100.0,
+        "examples": [
+          [
+            "2",
+            "1"
+          ]
+        ]
+      },
+      "total_substitutions": 1
+    },
+    "GPT-5 Enhanced": {
+      "0_O_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "1_l_I_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "6_G_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "german_special_chars": {
+        "count": 1,
+        "percentage": 25.0,
+        "examples": [
+          [
+            "o",
+            "ö"
+          ]
+        ]
+      },
+      "number_letter_confusion": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "other_substitutions": {
+        "count": 3,
+        "percentage": 75.0,
+        "examples": [
+          [
+            "0",
+            "6"
+          ],
+          [
+            "6",
+            "5"
+          ],
+          [
+            " ",
+            "c"
+          ]
+        ]
+      },
+      "total_substitutions": 4
+    },
+    "GPT-4o-mini Enhanced": {
+      "0_O_substitutions": {
+        "count": 1,
+        "percentage": 9.090909090909092,
+        "examples": [
+          [
+            "O",
+            "0"
+          ]
+        ]
+      },
+      "1_l_I_substitutions": {
+        "count": 2,
+        "percentage": 18.181818181818183,
+        "examples": [
+          [
+            "l",
+            "i"
+          ],
+          [
+            "l",
+            "1"
+          ]
+        ]
+      },
+      "6_G_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "german_special_chars": {
+        "count": 2,
+        "percentage": 18.181818181818183,
+        "examples": [
+          [
+            "o",
+            "ö"
+          ],
+          [
+            "a",
+            "ä"
+          ]
+        ]
+      },
+      "number_letter_confusion": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "other_substitutions": {
+        "count": 6,
+        "percentage": 54.54545454545454,
+        "examples": [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "6",
+            "5"
+          ],
+          [
+            " ",
+            "c"
+          ],
+          [
+            "0",
+            "6"
+          ],
+          [
+            "3",
+            "5"
+          ]
+        ]
+      },
+      "total_substitutions": 11
+    },
+    "GPT-5 Mini Enhanced": {
+      "0_O_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "1_l_I_substitutions": {
+        "count": 1,
+        "percentage": 12.5,
+        "examples": [
+          [
+            "l",
+            "i"
+          ]
+        ]
+      },
+      "6_G_substitutions": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "german_special_chars": {
+        "count": 3,
+        "percentage": 37.5,
+        "examples": [
+          [
+            "o",
+            "ö"
+          ],
+          [
+            "b",
+            "ß"
+          ],
+          [
+            "a",
+            "ä"
+          ]
+        ]
+      },
+      "number_letter_confusion": {
+        "count": 0,
+        "percentage": 0.0,
+        "examples": []
+      },
+      "other_substitutions": {
+        "count": 4,
+        "percentage": 50.0,
+        "examples": [
+          [
+            "0",
+            "6"
+          ],
+          [
+            "6",
+            "5"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            " ",
+            "c"
+          ]
+        ]
+      },
+      "total_substitutions": 8
+    }
+  }
+}
